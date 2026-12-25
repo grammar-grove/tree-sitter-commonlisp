@@ -1,6 +1,5 @@
 [discovery]
-# grammar/clojure.js is vendored by grammars:sync and must keep the bytes of its source. ~keep
-exclude = ["src/**", "test/**", "mise.lock", "grammar/clojure.js"]
+exclude = ["src/**", "test/**", "mise.lock"]
 
 [hooks]
 stages = ["pre-commit"]
