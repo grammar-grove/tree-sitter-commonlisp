@@ -1,0 +1,110 @@
+================================================================================
+Lambda list parameters named like special forms
+================================================================================
+
+(defun close-over (lambda env)
+  (list lambda env))
+(defun next-one () :ok)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (defun
+      (defun_header
+        (defun_keyword)
+        (sym_lit)
+        (list_lit
+          (sym_lit)
+          (sym_lit)))
+      (list_lit
+        (sym_lit)
+        (sym_lit)
+        (sym_lit))))
+  (list_lit
+    (defun
+      (defun_header
+        (defun_keyword)
+        (sym_lit)
+        (list_lit))
+      (kwd_lit
+        (kwd_symbol)))))
+
+================================================================================
+Definition and lambda lists that are data
+================================================================================
+
+(quote-all (defun . 2) (defun) (lambda) (defmacro table 10) (cl:defun . 3))
+(after)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (list_lit
+      (sym_lit)
+      (num_lit))
+    (list_lit
+      (sym_lit))
+    (list_lit
+      (sym_lit))
+    (list_lit
+      (sym_lit)
+      (sym_lit)
+      (num_lit))
+    (list_lit
+      (package_lit
+        (sym_lit))
+      (num_lit)))
+  (list_lit
+    (sym_lit)))
+
+================================================================================
+Definition still recognised
+================================================================================
+
+(cl:defun area (side &optional (unit 'cm))
+  (* side side))
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (defun
+      (defun_header
+        (defun_keyword)
+        (sym_lit)
+        (list_lit
+          (sym_lit)
+          (sym_lit)
+          (list_lit
+            (sym_lit)
+            (quoting_lit
+              (sym_lit)))))
+      (list_lit
+        (sym_lit)
+        (sym_lit)
+        (sym_lit)))))
+
+================================================================================
+Lambda expression
+================================================================================
+
+(mapcar (lambda (x) (1+ x)) xs)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (list_lit
+      (defun
+        (defun_header
+          (defun_keyword)
+          (list_lit
+            (sym_lit)))
+        (list_lit
+          (sym_lit)
+          (sym_lit))))
+    (sym_lit)))

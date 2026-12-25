@@ -1,0 +1,79 @@
+================================================================================
+Directives
+================================================================================
+
+(format t "~5a|~,2f ~v,'0b ~{~a~^, ~} ~* ~2* ~/store:show/~%" a)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (sym_lit)
+    (str_lit
+      (format_specifier
+        (format_directive_type
+          (num_lit)))
+      (format_specifier
+        (format_directive_type
+          (num_lit)))
+      (format_specifier
+        (format_directive_type
+          (char_lit)))
+      (format_specifier
+        (format_directive_type))
+      (format_specifier
+        (format_directive_type))
+      (format_specifier
+        (format_directive_type))
+      (format_specifier
+        (format_directive_type))
+      (format_specifier
+        (format_directive_type))
+      (format_specifier
+        (format_directive_type
+          (num_lit)))
+      (format_specifier
+        (format_directive_type
+          (package_lit
+            (sym_lit)
+            (sym_lit))))
+      (format_specifier
+        (format_directive_type)))
+    (sym_lit)))
+
+================================================================================
+A tilde that starts no directive is text
+================================================================================
+
+(note "about ~ 5" "~@0" "trail ~" "~\"quoted~\"")
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (str_lit)
+    (str_lit)
+    (str_lit)
+    (str_lit)))
+
+================================================================================
+Qualified function directive with a package that starts with cl
+================================================================================
+
+(format nil "~/cl-user:show/" 2)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (nil_lit)
+    (str_lit
+      (format_specifier
+        (format_directive_type
+          (package_lit
+            (sym_lit)
+            (sym_lit)))))
+    (num_lit)))

@@ -1,0 +1,147 @@
+================================================================================
+Named loop
+================================================================================
+
+(loop named outer
+      for item in basket
+      do (ripen item))
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (loop_macro
+      (loop_named_clause
+        (sym_lit))
+      (loop_clause
+        (for_clause
+          (sym_lit)
+          (for_clause_word)
+          (sym_lit)))
+      (loop_clause
+        (do_clause
+          (list_lit
+            (sym_lit)
+            (sym_lit)))))))
+
+================================================================================
+End keyword
+================================================================================
+
+(loop for n from 1 to 9
+      when (evenp n) collect n end
+      finally (done))
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (loop_macro
+      (loop_clause
+        (for_clause
+          (sym_lit)
+          (for_clause_word)
+          (num_lit)
+          (for_clause_word)
+          (num_lit)))
+      (loop_clause
+        (condition_clause
+          (list_lit
+            (sym_lit)
+            (sym_lit))))
+      (loop_clause
+        (accumulation_clause
+          (accumulation_verb)
+          (sym_lit)))
+      (loop_clause
+        (condition_clause))
+      (loop_clause
+        (termination_clause
+          (list_lit
+            (sym_lit)))))))
+
+================================================================================
+Qualified loop
+================================================================================
+
+(cl:loop repeat 3 collect (roll))
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (loop_macro
+      (loop_clause
+        (repeat_clause
+          (num_lit)))
+      (loop_clause
+        (accumulation_clause
+          (accumulation_verb)
+          (list_lit
+            (sym_lit)))))))
+
+================================================================================
+Reader conditionals in place of keywords
+================================================================================
+
+(loop for fruit
+      #+fast in
+      #-fast across (basket)
+      do (eat fruit))
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (sym_lit)
+    (sym_lit)
+    (include_reader_macro
+      (sym_lit)
+      (sym_lit))
+    (include_reader_macro
+      (sym_lit)
+      (sym_lit))
+    (list_lit
+      (sym_lit))
+    (sym_lit)
+    (list_lit
+      (sym_lit)
+      (sym_lit))))
+
+================================================================================
+Loop as a variable name
+================================================================================
+
+(let ((loop *loop*))
+  (loop path))
+(after)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (sym_lit)
+    (list_lit
+      (list_lit
+        (sym_lit)
+        (sym_lit)))
+    (list_lit
+      (sym_lit)
+      (sym_lit)))
+  (list_lit
+    (sym_lit)))
+
+================================================================================
+Qualified loop as data
+================================================================================
+
+(cl:loop *queue*)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (package_lit
+      (sym_lit))
+    (sym_lit)))
