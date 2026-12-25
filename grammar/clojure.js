@@ -1,5 +1,5 @@
 // Vendored from https://github.com/grammar-grove/tree-sitter-clojure (grammar.js) ~keep
-// at 08f810a1dbdaf2f263d28682ddfd12e90a3d8b27 by grammar-grove's grammars:sync. Do not edit: change grammar.js. ~keep
+// at e05be31cb7e649472cc4c8fc220d09f76c2749d2 by grammar-grove's grammars:sync. Do not edit: change grammar.js. ~keep
 // Copyright (c) 2026 Grammar Grove contributors ~keep
 // MIT license, see ../LICENSE. ~keep
 
@@ -117,6 +117,11 @@ const AUTO_RESOLVE_MARK = token("::");
 
 const STRING = token(
   seq('"', repeat(regex('[^"\\\\]')), repeat(seq("\\", regex("."), repeat(regex('[^"\\\\]')))), '"'),
+);
+
+// A regex keeps its backslashes, so one may also end a line
+const REGEX = token(
+  seq('"', repeat(regex('[^"\\\\]')), repeat(seq("\\", regex(".|\r|\n"), repeat(regex('[^"\\\\]')))), '"'),
 );
 
 // XXX: better to match \o378 as a single item
@@ -324,7 +329,7 @@ export default grammar({
 
     anon_fn_lit: ($) => seq(repeat($._metadata_lit), field("marker", "#"), $._bare_list_lit),
 
-    regex_lit: ($) => seq(field("marker", "#"), STRING),
+    regex_lit: ($) => seq(field("marker", "#"), REGEX),
 
     read_cond_lit: ($) =>
       seq(
