@@ -13,7 +13,8 @@ The grammar starts from the source files of
 another license, and the tests here were written anew. The repository is not a fork: do not merge upstream into it.
 
 `grammar/clojure.js` is the grammar this one extends, vendored from
-[theHamsta/tree-sitter-clojure](https://github.com/theHamsta/tree-sitter-clojure) (written by sogaiu, CC0-1.0).
+[tree-sitter-clojure](https://github.com/grammar-grove/tree-sitter-clojure) (MIT, derived from the CC0-1.0 grammar by
+sogaiu and contributors).
 
 ## Special forms
 
@@ -49,4 +50,4 @@ pins commits by SHA.
 ## License
 
 [MIT](LICENSE). The copyright lines cover the upstream grammar and queries (Stephan Seitz and contributors) and the
-changes made here. `grammar/clojure.js` is dedicated to the public domain under CC0-1.0.
+changes made here.

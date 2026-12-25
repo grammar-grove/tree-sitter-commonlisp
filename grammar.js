@@ -7,7 +7,7 @@
  * Distributed under terms of the MIT license.
  */
 
-const clojure = require("./grammar/clojure");
+const clojure = require("./grammar/clojure").default;
 
 const WHITESPACE_CHAR =
   /[\f\n\r\t \u000B\u001C\u001D\u001E\u001F\u2028\u2029\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2008\u2009\u200a\u205f\u3000]/;
@@ -350,6 +350,14 @@ module.exports = grammar(clojure, {
     // `#!` opens a line comment only as a shebang. In `#!package form`, a reader extension of SBCL and ACL2, the
     // comment is the prefix alone, so the form after it is still read.
     comment: (_) => token(choice(/;.*\n?/, /#![ \t]*\/.*\n?/, /#![^ \t\r\n()\/]*/)),
+
+    // The inherited rule takes any form, and `_form` here has no map, so `#^{...}` would no longer parse.
+    old_meta_lit: ($) =>
+      seq(
+        field("marker", "#^"),
+        repeat($._gap),
+        field("value", choice($.read_cond_lit, $.map_lit, $.str_lit, $.kwd_lit, $.sym_lit)),
+      ),
 
     // CL has no `^` metadata: a lone `^` is a symbol, so the marker loses the tie.
     meta_lit: ($) =>
